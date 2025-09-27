@@ -1,0 +1,46 @@
+:root{
+  --bg:#f3f4f6;
+  --panel:#e6e9ee;
+  --cell:#d7dbe3;
+  --cell-dark:#bfc7d3;
+  --accent:#2b79ff;
+  --flag:#d9534f;
+  --text:#111827;
+  --shadow: 0 3px 0 rgba(0,0,0,0.06);
+  --tile-size:36px;
+}
+*{box-sizing:border-box;font-family:Inter,Segoe UI,system-ui,Arial, sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+.container{width:fit-content}
+.header{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.title{font-weight:600;font-size:18px}
+.controls{display:flex;gap:8px;align-items:center}
+.btn, select{background:var(--panel);border-radius:10px;padding:8px 10px;border:1px solid rgba(0,0,0,0.06);cursor:pointer;box-shadow:var(--shadow)}
+.panel{background:linear-gradient(180deg,var(--panel),#ffffff);padding:12px;border-radius:12px;border:1px solid rgba(0,0,0,0.04);box-shadow:0 8px 30px rgba(20,30,50,0.06)}
+.statusbar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.counter, .timer{min-width:64px;text-align:center;font-weight:700;padding:6px 8px;border-radius:8px;background:#000;color:#fff;font-family:monospace}
+.smiley{width:44px;height:44px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;border:1px solid rgba(0,0,0,0.06);cursor:pointer}
+.board{display:grid;gap:6px;padding:12px;background:transparent}
+.row{display:flex;gap:6px}
+.cell{
+  width:var(--tile-size);height:var(--tile-size);
+  border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;user-select:none;
+  background:linear-gradient(180deg,var(--cell),var(--cell-dark));
+  box-shadow:0 2px 0 rgba(255,255,255,0.6) inset, 0 4px 0 rgba(0,0,0,0.04);
+  cursor:pointer;color:#0b1220;font-size:16px;
+}
+.cell.open{background:#fafbfc;box-shadow:none;cursor:default}
+.cell.mine{background:linear-gradient(180deg,#ff5252,#c93b3b);color:white}
+.cell.flag{color:var(--flag)}
+.cell.number-1{color:#2b79ff}
+.cell.number-2{color:#1a9a4a}
+.cell.number-3{color:#d26915}
+.cell.number-4{color:#6b2fa8}
+.footer{margin-top:10px;font-size:13px;color:#475569}
+.difficulty{display:flex;gap:6px;align-items:center}
+@media (max-width:420px){
+  :root{--tile-size:30px}
+  .title{font-size:16px}
+}

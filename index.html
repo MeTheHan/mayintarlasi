@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Minesweeper — Google tarzı (Açık kaynak)</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="title">Mayın Tarlası</div>
+    <div class="controls">
+      <div class="difficulty">
+        <label for="difficulty">Zorluk:</label>
+        <select id="difficulty" class="btn">
+          <option value="easy">Kolay (9x9, 10 mayın)</option>
+          <option value="medium" selected>Orta (16x16, 40 mayın)</option>
+          <option value="hard">Zor (16x30, 99 mayın)</option>
+        </select>
+      </div>
+      <button id="newGame" class="btn">Yeni Oyun</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="statusbar">
+      <div class="counter" id="mineCount">000</div>
+      <div style="flex:1;display:flex;justify-content:center">
+        <div class="smiley" id="smiley">🙂</div>
+      </div>
+      <div class="timer" id="timer">000</div>
+    </div>
+
+    <div id="boardWrap" style="display:flex;justify-content:center">
+      <div id="board" class="board"></div>
+    </div>
+    <div class="footer">Sağ tıklayarak bayrak, orta tık / iki tuş ile çevre açma (chord) desteklenir.</div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
